@@ -108,12 +108,11 @@ public final class SpecialEnchantments {
         for (ServerLevel world : server.getAllLevels()) {
             for (Player player : world.players()) {
                 // Los administradores pueden conservar varios objetos creados por comandos.
-                if (player instanceof ServerPlayer serverPlayer
-                        && serverPlayer.permissions().hasPermission(Commands.LEVEL_ADMINS)) {
-                    continue;
+                boolean commandBypass = player instanceof ServerPlayer serverPlayer
+                        && serverPlayer.permissions().hasPermission(Commands.LEVEL_ADMINS);
+                if (!commandBypass) {
+                    enforceSingleSuperItem(world, player);
                 }
-
-                enforceSingleSuperItem(world, player);
 
                 // Inventario principal, barra rápida y mano secundaria.
                 for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
