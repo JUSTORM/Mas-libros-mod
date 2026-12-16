@@ -3,7 +3,7 @@
   "id": "templo_bugeado",
   "version": "${version}",
   "name": "Templo Bugeado: Pociones y Encantamientos",
-  "description": "Templo Bugeado para Minecraft 26.3 Fabric, con siete encantamientos y contenido Glitch.",
+  "description": "Templo Bugeado para Minecraft 26.4 Fabric, con siete encantamientos y contenido Glitch.",
   "authors": ["JUSTORM"],
   "license": "All-Rights-Reserved",
   "environment": "*",
@@ -12,8 +12,8 @@
   },
   "depends": {
     "fabricloader": ">=0.19.5",
-    "fabric-api": ">=0.160.7+26.3",
-    "minecraft": "26.3",
+    "fabric-api": ">=0.169.4+26.4",
+    "minecraft": "26.4",
     "java": ">=25"
   }
 }
