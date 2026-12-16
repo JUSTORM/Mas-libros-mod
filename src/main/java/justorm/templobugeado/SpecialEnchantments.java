@@ -6,17 +6,20 @@ import java.util.Set;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.entity.item.ItemEntity;
 
 /**
  * Implementación de Esquivo, Contra Ataque y Super Encantamiento.
@@ -104,6 +107,14 @@ public final class SpecialEnchantments {
     private static void applySuperEnchantments(net.minecraft.server.MinecraftServer server) {
         for (ServerLevel world : server.getAllLevels()) {
             for (Player player : world.players()) {
+                // Los administradores pueden conservar varios objetos creados por comandos.
+                if (player instanceof ServerPlayer serverPlayer
+                        && serverPlayer.permissions().hasPermission(Commands.LEVEL_ADMINS)) {
+                    continue;
+                }
+
+                enforceSingleSuperItem(world, player);
+
                 // Inventario principal, barra rápida y mano secundaria.
                 for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
                     applySuperIfPresent(world, stack);
@@ -116,6 +127,47 @@ public final class SpecialEnchantments {
                 }
             }
         }
+    }
+
+    /**
+     * Solo permite un objeto con Super Encantamiento por jugador.
+     * Al retirar o desencantar el objeto, el siguiente puede conservarlo.
+     */
+    private static void enforceSingleSuperItem(ServerLevel world, Player player) {
+        boolean found = false;
+
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (stack.isEmpty() || level(world, stack, SUPER) <= 0) {
+                continue;
+            }
+            if (!found) {
+                found = true;
+            } else {
+                dropExtraSuperItem(world, player, stack);
+            }
+        }
+
+        for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+            ItemStack stack = player.getItemBySlot(slot);
+            if (stack.isEmpty() || level(world, stack, SUPER) <= 0) {
+                continue;
+            }
+            if (!found) {
+                found = true;
+            } else {
+                dropExtraSuperItem(world, player, stack);
+                player.setItemSlot(slot, ItemStack.EMPTY);
+            }
+        }
+    }
+
+    private static void dropExtraSuperItem(ServerLevel world, Player player, ItemStack stack) {
+        ItemStack dropped = stack.copy();
+        stack.setCount(0);
+        world.addFreshEntity(new ItemEntity(
+                world, player.getX(), player.getY() + 0.5D, player.getZ(), dropped
+        ));
     }
 
     private static void applySuperIfPresent(ServerLevel world, ItemStack stack) {
