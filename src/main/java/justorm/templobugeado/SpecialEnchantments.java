@@ -6,7 +6,6 @@ import java.util.Set;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -109,7 +108,7 @@ public final class SpecialEnchantments {
             for (Player player : world.players()) {
                 // Los administradores pueden conservar varios objetos creados por comandos.
                 boolean commandBypass = player instanceof ServerPlayer serverPlayer
-                        && serverPlayer.permissions().hasPermission(Commands.LEVEL_ADMINS);
+                        && serverPlayer.getServer().getPlayerList().isOp(serverPlayer.getGameProfile());
                 if (!commandBypass) {
                     enforceSingleSuperItem(world, player);
                 }
