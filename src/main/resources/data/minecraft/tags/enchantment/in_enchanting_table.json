@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ce:minador_ayudante",
+    "ce:talador_ayudante",
+    "ce:tronco_travieso",
+    "ce:volador"
+  ]
+}
