@@ -8,7 +8,8 @@
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["justorm.templobugeado.TemploBugeado"]
+    "main": ["justorm.templobugeado.TemploBugeado"],
+    "client": ["justorm.templobugeado.TemploBugeadoClient"]
   },
   "depends": {
     "fabricloader": ">=0.19.5",
