@@ -2,7 +2,7 @@ name: Build Templo Bugeado
 
 on:
   push:
-    branches: [main, mod-java-base]
+    branches: [main, mod-java-base, fabric-26.4]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -34,6 +34,6 @@ jobs:
       - name: Guardar el JAR del mod
         uses: actions/upload-artifact@v4
         with:
-          name: Templo-Bugeado-Fabric-26.3
+          name: Templo-Bugeado-Fabric-26.4
           path: build/libs/*.jar
           if-no-files-found: error
