@@ -13,8 +13,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -32,7 +34,7 @@ public final class UtilityEnchantments {
 
     public static void register() {
         PlayerBlockBreakEvents.BEFORE.register(UtilityEnchantments::replaceLogDrop);
-        ServerTickEvents.END_WORLD_TICK.register(UtilityEnchantments::updateFlight);
+        ServerTickEvents.END_SERVER_TICK.register(UtilityEnchantments::updateFlight);
     }
 
     private static ResourceKey<Enchantment> key(String path) {
@@ -73,7 +75,7 @@ public final class UtilityEnchantments {
                 .toList();
 
         if (!alternatives.isEmpty()) {
-            Block chosen = alternatives.get(level.random.nextInt(alternatives.size()));
+            Block chosen = alternatives.get(level.getRandom().nextInt(alternatives.size()));
             Block.popResource(level, pos, new ItemStack(chosen.asItem()));
         }
 
@@ -82,25 +84,28 @@ public final class UtilityEnchantments {
     }
 
     // Volador concede vuelo en supervivencia mientras la pechera encantada esté equipada.
-    private static void updateFlight(ServerLevel world) {
-        for (Player player : world.players()) {
-            UUID id = player.getUUID();
-            if (player.isCreative() || player.isSpectator()) {
-                FLIGHT_GRANTED_BY_MOD.remove(id);
-                continue;
-            }
+    private static void updateFlight(MinecraftServer server) {
+        for (ServerLevel world : server.getAllLevels()) {
+            for (Player player : world.players()) {
+                UUID id = player.getUUID();
+                if (player.isCreative() || player.isSpectator()) {
+                    continue;
+                }
 
-            ItemStack chest = player.getInventory().getArmor(2);
-            boolean hasVolador = enchantmentLevel(world, chest, VOLADOR) > 0;
+                ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+                boolean hasVolador = enchantmentLevel(world, chest, VOLADOR) > 0;
 
-            if (hasVolador && !player.getAbilities().mayfly) {
-                player.getAbilities().mayfly = true;
-                player.onUpdateAbilities();
-                FLIGHT_GRANTED_BY_MOD.add(id);
-            } else if (!hasVolador && FLIGHT_GRANTED_BY_MOD.remove(id)) {
-                player.getAbilities().mayfly = false;
-                player.getAbilities().flying = false;
-                player.onUpdateAbilities();
+                if (hasVolador) {
+                    if (!player.getAbilities().mayfly) {
+                        player.getAbilities().mayfly = true;
+                        player.onUpdateAbilities();
+                    }
+                    FLIGHT_GRANTED_BY_MOD.add(id);
+                } else if (FLIGHT_GRANTED_BY_MOD.remove(id)) {
+                    player.getAbilities().mayfly = false;
+                    player.getAbilities().flying = false;
+                    player.onUpdateAbilities();
+                }
             }
         }
     }
