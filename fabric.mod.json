@@ -1,16 +1,14 @@
 {
   "schemaVersion": 1,
   "id": "templo_bugeado",
-  "version": "0.2.1",
+  "version": "${version}",
   "name": "Templo Bugeado: Pociones y Encantamientos",
-  "description": "Templo Bugeado: base Java/Fabric con templo, pociones Glitch y siete encantamientos en desarrollo.",
+  "description": "Templo Bugeado para Minecraft 26.3 Fabric, con siete encantamientos y contenido Glitch.",
   "authors": ["JUSTORM"],
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "justorm.templobugeado.TemploBugeado"
-    ]
+    "main": ["justorm.templobugeado.TemploBugeado"]
   },
   "depends": {
     "fabricloader": ">=0.19.5",
