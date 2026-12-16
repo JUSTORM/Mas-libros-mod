@@ -19,6 +19,7 @@ public final class TemploBugeado implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("Templo Bugeado se ha iniciado correctamente.");
         MiningEnchantments.register();
-        LOGGER.info("Habilidades de tala y minería en cadena registradas.");
+        UtilityEnchantments.register();
+        LOGGER.info("Habilidades de tala, minería, Tronco Travieso y Volador registradas.");
     }
 }
