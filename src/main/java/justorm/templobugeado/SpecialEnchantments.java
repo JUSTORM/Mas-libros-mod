@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -23,16 +22,13 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
  */
 public final class SpecialEnchantments {
     private static final ResourceKey<Enchantment> ESQUIVO = key("esquivo");
-    private static final ResourceKey<Enchantment> CONTRA_ATAQUE = key("contra_ataque");
     private static final ResourceKey<Enchantment> SUPER = key("super_encantamiento");
-    private static final ThreadLocal<Boolean> REFLECTING = ThreadLocal.withInitial(() -> false);
 
     private SpecialEnchantments() {
     }
 
     public static void register() {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(SpecialEnchantments::tryDodge);
-        ServerLivingEntityEvents.AFTER_DAMAGE.register(SpecialEnchantments::tryCounterAttack);
         ServerTickEvents.END_SERVER_TICK.register(SpecialEnchantments::applySuperEnchantments);
     }
 
@@ -64,40 +60,6 @@ public final class SpecialEnchantments {
             return true;
         }
         return world.getRandom().nextFloat() >= 0.75F;
-    }
-
-    // Contra Ataque: la probabilidad se tira una sola vez aunque haya varias piezas encantadas.
-    private static void tryCounterAttack(LivingEntity entity,
-                                         net.minecraft.world.damagesource.DamageSource source,
-                                         float baseDamageTaken,
-                                         float damageTaken,
-                                         boolean blocked) {
-        if (REFLECTING.get() || !(entity.level() instanceof ServerLevel world)
-                || !(entity instanceof Player player)) {
-            return;
-        }
-
-        boolean equipped = false;
-        for (EquipmentSlot slot : new EquipmentSlot[] {
-                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
-        }) {
-            if (level(world, player.getItemBySlot(slot), CONTRA_ATAQUE) > 0) {
-                equipped = true;
-                break;
-            }
-        }
-        if (!equipped || world.getRandom().nextFloat() >= 0.40F) {
-            return;
-        }
-
-        if (source.getEntity() instanceof LivingEntity attacker && attacker.isAlive()) {
-            REFLECTING.set(true);
-            try {
-                attacker.hurtServer(world, attacker.damageSources().generic(), 10.0F);
-            } finally {
-                REFLECTING.set(false);
-            }
-        }
     }
 
     // Super Encantamiento: aplica encantamientos compatibles a nivel real 255.
