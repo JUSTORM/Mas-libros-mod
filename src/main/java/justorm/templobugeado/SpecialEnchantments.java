@@ -23,6 +23,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
  */
 public final class SpecialEnchantments {
     private static final ResourceKey<Enchantment> ESQUIVO = key("esquivo");
+    private static final ResourceKey<Enchantment> CONTRA_ATAQUE = key("contra_ataque");
     private static final ResourceKey<Enchantment> SUPER = key("super_encantamiento");
 
     private SpecialEnchantments() {
@@ -30,6 +31,7 @@ public final class SpecialEnchantments {
 
     public static void register() {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(SpecialEnchantments::tryDodge);
+        ServerLivingEntityEvents.AFTER_DAMAGE.register(SpecialEnchantments::tryCounterAttack);
         ServerTickEvents.END_SERVER_TICK.register(SpecialEnchantments::applySuperEnchantments);
     }
 
@@ -61,6 +63,40 @@ public final class SpecialEnchantments {
             return true;
         }
         return world.getRandom().nextFloat() >= 0.75F;
+    }
+
+    // Contra Ataque: una sola tirada del 40% aunque varias piezas tengan el encantamiento.
+    // El daño se aplica como daño de espinas del juego y no se vuelve a reflejar.
+    private static void tryCounterAttack(LivingEntity entity,
+                                         net.minecraft.world.damagesource.DamageSource source,
+                                         float baseDamageTaken,
+                                         float damageTaken,
+                                         boolean blocked) {
+        if (blocked || damageTaken <= 0.0F || !(entity.level() instanceof ServerLevel world)) {
+            return;
+        }
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
+            return;
+        }
+
+        boolean hasCounterAttack = false;
+        for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+            ItemStack armor = entity.getItemBySlot(slot);
+            if (level(world, armor, CONTRA_ATAQUE) > 0) {
+                hasCounterAttack = true;
+                break;
+            }
+        }
+        if (!hasCounterAttack || world.getRandom().nextFloat() >= 0.40F) {
+            return;
+        }
+
+        LivingEntity attacker = source.getEntity() instanceof LivingEntity livingAttacker
+                ? livingAttacker : null;
+        if (attacker != null && attacker.isAlive() && attacker != entity) {
+            attacker.hurtServer(world, world.damageSources().thorns(entity), 10.0F);
+        }
     }
 
     // Super Encantamiento: aplica encantamientos compatibles a nivel real 255.
