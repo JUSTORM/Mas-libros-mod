@@ -18,6 +18,10 @@ dependencies {
 }
 
 processResources {
+    // El proyecto conserva sus datos en /data y el descriptor en la raíz.
+    // Ambos deben entrar en el JAR final para que Minecraft los detecte.
+    from('data') { into 'data' }
+    from('fabric.mod.json')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
