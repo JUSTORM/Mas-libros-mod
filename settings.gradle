@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'Templo-Bugeado-Fabric-26.3'
+rootProject.name = 'Templo-Bugeado-Fabric-26.4'
