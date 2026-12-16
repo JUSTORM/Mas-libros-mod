@@ -11,7 +11,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -106,7 +105,7 @@ public final class SpecialEnchantments {
     private static void applySuperEnchantments(net.minecraft.server.MinecraftServer server) {
         for (ServerLevel world : server.getAllLevels()) {
             for (Player player : world.players()) {
-                for (ItemStack stack : player.getInventory().items) {
+                for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
                     if (stack.isEmpty() || level(world, stack, SUPER) <= 0) {
                         continue;
                     }
@@ -126,7 +125,7 @@ public final class SpecialEnchantments {
 
             for (Holder<Enchantment> candidate : candidates) {
                 String path = candidate.unwrapKey()
-                        .map(key -> key.location().getPath())
+                        .map(key -> key.identifier().getPath())
                         .orElse("");
                 if (isNegative(path) || path.equals("super_encantamiento")) {
                     continue;
