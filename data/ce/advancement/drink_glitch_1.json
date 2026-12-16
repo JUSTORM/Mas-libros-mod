@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "drink": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:potion",
+          "components": {
+            "minecraft:custom_data": {
+              "glitch_potion": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "ce:drink_glitch_1"
+  }
+}

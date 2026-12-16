@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:nether_wart",
+    "minecraft:glowstone_dust",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "minecraft:splash_potion",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "\"Poci\u00f3n Arrojadiza de Glitch II\"",
+      "minecraft:potion_contents": {
+        "custom_color": 6684825
+      },
+      "minecraft:custom_data": {
+        "glitch_potion": 2
+      },
+      "minecraft:lore": [
+        "\"Glitch II (0:15)\"",
+        "\"50% de probabilidad de fallar ataques\""
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "ce:saturacion",
+    "ce:reflejo",
+    "ce:esquivo",
+    "ce:contra_ataque",
+    "ce:super_encantamiento",
+    "ce:tronco_travieso",
+    "ce:talador_ayudante",
+    "ce:minador_ayudante",
+    "ce:volador"
+  ]
+}

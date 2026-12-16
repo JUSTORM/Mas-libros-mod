@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:nether_wart",
+    "minecraft:echo_shard"
+  ],
+  "result": {
+    "id": "minecraft:potion",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "\"Poci\u00f3n de Glitch III\"",
+      "minecraft:potion_contents": {
+        "custom_color": 3342438
+      },
+      "minecraft:custom_data": {
+        "glitch_potion": 3
+      },
+      "minecraft:lore": [
+        "\"Glitch III (0:15)\"",
+        "\"75% de probabilidad de fallar ataques\""
+      ]
+    }
+  }
+}

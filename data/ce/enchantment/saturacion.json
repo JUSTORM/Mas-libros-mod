@@ -1,0 +1,18 @@
+{
+  "description": "Saturaci\u00f3n",
+  "supported_items": "#minecraft:enchantable/head_armor",
+  "weight": 4,
+  "max_level": 1,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "head"
+  ]
+}

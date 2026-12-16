@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "templo_bugeado",
+  "version": "0.2.0",
+  "name": "Templo Bugeado: Pociones y Encantamientos",
+  "description": "Templo Bugeado: Templo, pociones Glitch y siete encantamientos personalizados (base de implementación).",
+  "authors": [
+    "JUSTORM"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
