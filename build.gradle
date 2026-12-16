@@ -19,11 +19,11 @@ dependencies {
 }
 
 processResources {
+    // Empaqueta también funciones, avances y recetas del datapack del mod.
+    // El tag de la mesa de encantamientos se mantiene desde src/main/resources
+    // para evitar incluir dos copias del mismo recurso.
     from('data') {
         into 'data'
-        include 'ce/enchantment/*.json'
-        include 'ce/tags/**/*.json'
-        include 'minecraft/tags/**/*.json'
         exclude 'minecraft/tags/enchantment/in_enchanting_table.json'
     }
     from('fabric.mod.json')
