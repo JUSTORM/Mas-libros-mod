@@ -20,7 +20,16 @@ dependencies {
 processResources {
     // El proyecto conserva sus datos en /data y el descriptor en la raíz.
     // Ambos deben entrar en el JAR final para que Minecraft los detecte.
-    from('data') { into 'data' }
+    from('data') {
+        into 'data'
+        // Esta primera entrega activa únicamente encantamientos de utilidad.
+        include 'ce/enchantment/minador_ayudante.json'
+        include 'ce/enchantment/talador_ayudante.json'
+        include 'ce/enchantment/tronco_travieso.json'
+        include 'ce/enchantment/volador.json'
+        include 'ce/tags/enchantment/woodcutting_exclusive.json'
+        include 'ce/tags/item/pickaxes.json'
+    }
     from('fabric.mod.json')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': project.version }
