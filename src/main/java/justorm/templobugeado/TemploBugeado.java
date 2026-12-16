@@ -18,6 +18,7 @@ public final class TemploBugeado implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Templo Bugeado se ha iniciado correctamente.");
-        LOGGER.info("Base Java/Fabric cargada. Las habilidades personalizadas siguen en desarrollo.");
+        MiningEnchantments.register();
+        LOGGER.info("Habilidades de tala y minería en cadena registradas.");
     }
 }
