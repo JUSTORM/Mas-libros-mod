@@ -76,7 +76,7 @@ public final class MiningEnchantments {
         ItemStack tool = player.getMainHandItem();
 
         if (level(level, tool, TALADOR) > 0 && originalState.is(BlockTags.LOGS)) {
-            fellConnectedLogs(level, player, tool, pos);
+            fellConnectedLogs(level, player, tool, pos, originalState);
             return;
         }
 
@@ -89,14 +89,16 @@ public final class MiningEnchantments {
             ServerLevel level,
             Player player,
             ItemStack tool,
-            BlockPos origin
+            BlockPos origin,
+            BlockState originState
     ) {
         Set<BlockPos> visited = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 
         for (Direction direction : DIRECTIONS) {
             BlockPos next = origin.relative(direction);
-            if (level.getBlockState(next).is(BlockTags.LOGS) && visited.add(next)) {
+            BlockState nextState = level.getBlockState(next);
+            if (isSameTreeLog(nextState, originState) && visited.add(next)) {
                 queue.addLast(next);
             }
         }
@@ -109,13 +111,19 @@ public final class MiningEnchantments {
                 if (visited.size() >= MAX_CHAINED_BLOCKS) {
                     break;
                 }
-                if (level.getBlockState(next).is(BlockTags.LOGS) && visited.add(next)) {
+                if (isSameTreeLog(level.getBlockState(next), originState) && visited.add(next)) {
                     queue.addLast(next);
                 }
             }
         }
 
         dropAndRemove(level, player, tool, visited);
+    }
+
+    // Evita que dos árboles de especies distintas se talen como si fueran uno.
+    // Se admiten todos los estados del mismo bloque (por ejemplo, troncos con eje distinto).
+    private static boolean isSameTreeLog(BlockState candidate, BlockState origin) {
+        return candidate.is(BlockTags.LOGS) && candidate.getBlock() == origin.getBlock();
     }
 
     private static void mineConnectedOre(
