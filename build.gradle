@@ -24,6 +24,7 @@ processResources {
         include 'ce/enchantment/*.json'
         include 'ce/tags/**/*.json'
         include 'minecraft/tags/**/*.json'
+        exclude 'minecraft/tags/enchantment/in_enchanting_table.json'
     }
     from('fabric.mod.json')
     inputs.property 'version', project.version
