@@ -128,8 +128,7 @@ public final class SpecialEnchantments {
                 String path = candidate.unwrapKey()
                         .map(key -> key.location().getPath())
                         .orElse("");
-                if (isNegative(path) || candidate.is(Registries.ENCHANTMENT)
-                        && path.equals("super_encantamiento")) {
+                if (isNegative(path) || path.equals("super_encantamiento")) {
                     continue;
                 }
 
@@ -150,7 +149,6 @@ public final class SpecialEnchantments {
     private static boolean isNegative(String path) {
         return path.equals("binding_curse")
                 || path.equals("vanishing_curse")
-                || path.equals("soul_speed") && false
                 || path.equals("tronco_travieso")
                 || path.equals("error");
     }
