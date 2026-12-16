@@ -118,7 +118,7 @@ public final class SpecialEnchantments {
 
     private static void applyPositiveCompatibleEnchantments(ServerLevel world, ItemStack stack) {
         var registry = world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        List<Holder<Enchantment>> candidates = registry.listElements().toList();
+        List<? extends Holder<Enchantment>> candidates = registry.listElements().toList();
 
         EnchantmentHelper.updateEnchantments(stack, mutable -> {
             Set<Holder<Enchantment>> existing = Set.copyOf(mutable.keySet());
