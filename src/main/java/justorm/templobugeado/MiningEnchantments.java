@@ -10,9 +10,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -49,7 +48,7 @@ public final class MiningEnchantments {
     private static ResourceKey<Enchantment> enchantmentKey(String path) {
         return ResourceKey.create(
                 Registries.ENCHANTMENT,
-                ResourceLocation.fromNamespaceAndPath(TemploBugeado.MOD_ID, path)
+                Identifier.fromNamespaceAndPath(TemploBugeado.MOD_ID, path)
         );
     }
 
@@ -126,8 +125,8 @@ public final class MiningEnchantments {
             BlockPos origin,
             BlockState originalState
     ) {
-        TagKey<net.minecraft.world.level.block.Block> oreTag = oreTag(originalState);
-        if (oreTag == null || originalState.is(Blocks.ANCIENT_DEBRIS)) {
+        int oreFamily = oreFamily(originalState);
+        if (oreFamily == 0 || originalState.is(Blocks.ANCIENT_DEBRIS)) {
             return;
         }
 
@@ -137,9 +136,7 @@ public final class MiningEnchantments {
         for (Direction direction : DIRECTIONS) {
             BlockPos next = origin.relative(direction);
             BlockState nextState = level.getBlockState(next);
-            if (!nextState.is(Blocks.ANCIENT_DEBRIS)
-                    && nextState.is(oreTag)
-                    && visited.add(next)) {
+            if (oreFamily(nextState) == oreFamily && visited.add(next)) {
                 queue.addLast(next);
             }
         }
@@ -153,10 +150,7 @@ public final class MiningEnchantments {
                     break;
                 }
 
-                BlockState nextState = level.getBlockState(next);
-                if (!nextState.is(Blocks.ANCIENT_DEBRIS)
-                        && nextState.is(oreTag)
-                        && visited.add(next)) {
+                if (oreFamily(level.getBlockState(next)) == oreFamily && visited.add(next)) {
                     queue.addLast(next);
                 }
             }
@@ -166,19 +160,20 @@ public final class MiningEnchantments {
     }
 
     private static boolean isSupportedOre(BlockState state) {
-        return oreTag(state) != null && !state.is(Blocks.ANCIENT_DEBRIS);
+        return oreFamily(state) != 0 && !state.is(Blocks.ANCIENT_DEBRIS);
     }
 
-    private static TagKey<net.minecraft.world.level.block.Block> oreTag(BlockState state) {
-        if (state.is(BlockTags.COAL_ORES)) return BlockTags.COAL_ORES;
-        if (state.is(BlockTags.IRON_ORES)) return BlockTags.IRON_ORES;
-        if (state.is(BlockTags.COPPER_ORES)) return BlockTags.COPPER_ORES;
-        if (state.is(BlockTags.GOLD_ORES)) return BlockTags.GOLD_ORES;
-        if (state.is(BlockTags.REDSTONE_ORES)) return BlockTags.REDSTONE_ORES;
-        if (state.is(BlockTags.LAPIS_ORES)) return BlockTags.LAPIS_ORES;
-        if (state.is(BlockTags.DIAMOND_ORES)) return BlockTags.DIAMOND_ORES;
-        if (state.is(BlockTags.EMERALD_ORES)) return BlockTags.EMERALD_ORES;
-        return null;
+    // Agrupa las variantes normales y de pizarra profunda del mismo mineral.
+    private static int oreFamily(BlockState state) {
+        if (state.is(Blocks.COAL_ORE) || state.is(Blocks.DEEPSLATE_COAL_ORE)) return 1;
+        if (state.is(Blocks.IRON_ORE) || state.is(Blocks.DEEPSLATE_IRON_ORE)) return 2;
+        if (state.is(Blocks.COPPER_ORE) || state.is(Blocks.DEEPSLATE_COPPER_ORE)) return 3;
+        if (state.is(Blocks.GOLD_ORE) || state.is(Blocks.DEEPSLATE_GOLD_ORE)) return 4;
+        if (state.is(Blocks.REDSTONE_ORE) || state.is(Blocks.DEEPSLATE_REDSTONE_ORE)) return 5;
+        if (state.is(Blocks.LAPIS_ORE) || state.is(Blocks.DEEPSLATE_LAPIS_ORE)) return 6;
+        if (state.is(Blocks.DIAMOND_ORE) || state.is(Blocks.DEEPSLATE_DIAMOND_ORE)) return 7;
+        if (state.is(Blocks.EMERALD_ORE) || state.is(Blocks.DEEPSLATE_EMERALD_ORE)) return 8;
+        return 0;
     }
 
     private static void dropAndRemove(
