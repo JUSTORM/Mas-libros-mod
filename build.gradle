@@ -21,10 +21,12 @@ dependencies {
 processResources {
     from('data') {
         into 'data'
-        include 'ce/enchantment/*.json'
-        include 'ce/tags/enchantment/*.json'
-        include 'ce/tags/item/*.json'
-        include 'minecraft/tags/enchantment/*.json'
+        include 'ce/enchantment/minador_ayudante.json'
+        include 'ce/enchantment/talador_ayudante.json'
+        include 'ce/enchantment/tronco_travieso.json'
+        include 'ce/enchantment/volador.json'
+        include 'ce/tags/enchantment/woodcutting_exclusive.json'
+        include 'ce/tags/item/pickaxes.json'
     }
     from('fabric.mod.json')
     inputs.property 'version', project.version
