@@ -7,14 +7,26 @@ group = project.maven_group
 
 base { archivesName = project.archives_base_name }
 
-repositories { }
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
+    // Empaqueta también funciones, avances y recetas del datapack del mod.
+    // El tag de la mesa de encantamientos se mantiene desde src/main/resources
+    // para evitar incluir dos copias del mismo recurso.
+    from('data') {
+        into 'data'
+        exclude 'minecraft/tags/enchantment/in_enchanting_table.json'
+    }
+    from('fabric.mod.json')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }

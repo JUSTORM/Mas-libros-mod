@@ -18,3 +18,6 @@ scoreboard players reset @a ce_hurt
 # 6. Generacion aleatoria y silenciosa del Templo Bugeado
 scoreboard players add #timer ce_temple_cd 1
 execute if score #timer ce_temple_cd matches 2400.. run function ce:try_spawn_temple
+# 7. Generacion aleatoria y silenciosa del Templo blanco y celeste del Super Encantamiento
+scoreboard players add #super_timer ce_super_temple_cd 1
+execute if score #super_timer ce_super_temple_cd matches 2400.. run function ce:try_spawn_super_temple

@@ -11,3 +11,4 @@ recipe give @a ce:pocion_glitch_1
 recipe give @a ce:pocion_glitch_2
 recipe give @a ce:pocion_glitch_3
 recipe give @a ce:pocion_glitch_arrojadiza
+scoreboard objectives add ce_super_temple_cd dummy
