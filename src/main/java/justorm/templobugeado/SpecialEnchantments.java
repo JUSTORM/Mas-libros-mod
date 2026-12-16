@@ -108,7 +108,7 @@ public final class SpecialEnchantments {
             for (Player player : world.players()) {
                 // Los administradores pueden conservar varios objetos creados por comandos.
                 boolean commandBypass = player instanceof ServerPlayer serverPlayer
-                        && server.getPlayerList().isOp(serverPlayer.getGameProfile());
+                        && server.getPlayerList().isOp(serverPlayer.nameAndId());
                 if (!commandBypass) {
                     enforceSingleSuperItem(world, player);
                 }
