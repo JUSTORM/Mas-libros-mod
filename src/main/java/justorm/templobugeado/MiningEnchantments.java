@@ -171,16 +171,17 @@ public final class MiningEnchantments {
         return oreFamily(state) != 0 && !state.is(Blocks.ANCIENT_DEBRIS);
     }
 
-    // Agrupa las variantes normales y de pizarra profunda del mismo mineral.
+    // Usa las etiquetas oficiales de familias de minerales.
+    // Así también se admiten minerales de otros mods si se integran en esos tags.
     private static int oreFamily(BlockState state) {
-        if (state.is(Blocks.COAL_ORE) || state.is(Blocks.DEEPSLATE_COAL_ORE)) return 1;
-        if (state.is(Blocks.IRON_ORE) || state.is(Blocks.DEEPSLATE_IRON_ORE)) return 2;
-        if (state.is(Blocks.COPPER_ORE) || state.is(Blocks.DEEPSLATE_COPPER_ORE)) return 3;
-        if (state.is(Blocks.GOLD_ORE) || state.is(Blocks.DEEPSLATE_GOLD_ORE)) return 4;
-        if (state.is(Blocks.REDSTONE_ORE) || state.is(Blocks.DEEPSLATE_REDSTONE_ORE)) return 5;
-        if (state.is(Blocks.LAPIS_ORE) || state.is(Blocks.DEEPSLATE_LAPIS_ORE)) return 6;
-        if (state.is(Blocks.DIAMOND_ORE) || state.is(Blocks.DEEPSLATE_DIAMOND_ORE)) return 7;
-        if (state.is(Blocks.EMERALD_ORE) || state.is(Blocks.DEEPSLATE_EMERALD_ORE)) return 8;
+        if (state.is(BlockTags.COAL_ORES)) return 1;
+        if (state.is(BlockTags.IRON_ORES)) return 2;
+        if (state.is(BlockTags.COPPER_ORES)) return 3;
+        if (state.is(BlockTags.GOLD_ORES)) return 4;
+        if (state.is(BlockTags.REDSTONE_ORES)) return 5;
+        if (state.is(BlockTags.LAPIS_ORES)) return 6;
+        if (state.is(BlockTags.DIAMOND_ORES)) return 7;
+        if (state.is(BlockTags.EMERALD_ORES)) return 8;
         return 0;
     }
 
