@@ -104,13 +104,23 @@ public final class SpecialEnchantments {
     private static void applySuperEnchantments(net.minecraft.server.MinecraftServer server) {
         for (ServerLevel world : server.getAllLevels()) {
             for (Player player : world.players()) {
+                // Inventario principal, barra rápida y mano secundaria.
                 for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
-                    if (stack.isEmpty() || level(world, stack, SUPER) <= 0) {
-                        continue;
-                    }
-                    applyPositiveCompatibleEnchantments(world, stack);
+                    applySuperIfPresent(world, stack);
+                }
+
+                // Super Encantamiento también debe funcionar en armadura equipada.
+                for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                        EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                    applySuperIfPresent(world, player.getItemBySlot(slot));
                 }
             }
+        }
+    }
+
+    private static void applySuperIfPresent(ServerLevel world, ItemStack stack) {
+        if (!stack.isEmpty() && level(world, stack, SUPER) > 0) {
+            applyPositiveCompatibleEnchantments(world, stack);
         }
     }
 
