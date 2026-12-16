@@ -14,15 +14,13 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
-    // El proyecto conserva sus datos en /data y el descriptor en la raíz.
-    // Ambos deben entrar en el JAR final para que Minecraft los detecte.
     from('data') {
         into 'data'
-        // Esta primera entrega activa únicamente encantamientos de utilidad.
         include 'ce/enchantment/minador_ayudante.json'
         include 'ce/enchantment/talador_ayudante.json'
         include 'ce/enchantment/tronco_travieso.json'
