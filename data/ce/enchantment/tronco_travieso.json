@@ -15,5 +15,6 @@
   "slots": [
     "mainhand"
   ],
-  "exclusive_set": "#ce:woodcutting_exclusive"
+  "exclusive_set": "#ce:woodcutting_exclusive",
+  "curse": true
 }
