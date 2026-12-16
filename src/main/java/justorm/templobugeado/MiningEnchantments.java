@@ -171,17 +171,22 @@ public final class MiningEnchantments {
         return oreFamily(state) != 0 && !state.is(Blocks.ANCIENT_DEBRIS);
     }
 
-    // Usa las etiquetas oficiales de familias de minerales.
-    // Así también se admiten minerales de otros mods si se integran en esos tags.
+    // Clasifica por el identificador del bloque para evitar depender de tags
+    // que no existen en todas las versiones. También reconoce ores de mods
+    // cuando conservan el nombre habitual de la familia (por ejemplo, ruby_ore
+    // no se clasifica, pero modid:deepslate_diamond_ore sí).
     private static int oreFamily(BlockState state) {
-        if (state.is(BlockTags.COAL_ORES)) return 1;
-        if (state.is(BlockTags.IRON_ORES)) return 2;
-        if (state.is(BlockTags.COPPER_ORES)) return 3;
-        if (state.is(BlockTags.GOLD_ORES)) return 4;
-        if (state.is(BlockTags.REDSTONE_ORES)) return 5;
-        if (state.is(BlockTags.LAPIS_ORES)) return 6;
-        if (state.is(BlockTags.DIAMOND_ORES)) return 7;
-        if (state.is(BlockTags.EMERALD_ORES)) return 8;
+        if (state.isAir() || state.is(Blocks.ANCIENT_DEBRIS)) return 0;
+        String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getKey(state.getBlock()).getPath().toLowerCase(java.util.Locale.ROOT);
+        if (path.contains("coal_ore")) return 1;
+        if (path.contains("iron_ore")) return 2;
+        if (path.contains("copper_ore")) return 3;
+        if (path.contains("gold_ore")) return 4;
+        if (path.contains("redstone_ore")) return 5;
+        if (path.contains("lapis_ore")) return 6;
+        if (path.contains("diamond_ore")) return 7;
+        if (path.contains("emerald_ore")) return 8;
         return 0;
     }
 
